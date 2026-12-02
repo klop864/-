@@ -171,9 +171,10 @@ def main():
             app2.initialize(),
         )
         await asyncio.gather(
-            app1.start_polling(),
-            app2.start_polling(),
+            app1.updater.start_polling(),
+            app2.updater.start_polling(),
         )
+        await app1.wait_closed()
 
     asyncio.run(run_all())
 
